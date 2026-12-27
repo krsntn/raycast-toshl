@@ -123,7 +123,7 @@ export default function AddExpense({ data }: { data?: Entry | undefined }) {
     validation: {
       amount: FormValidation.Required,
       category: FormValidation.Required,
-      tags: FormValidation.Required,
+      tags: data ? undefined : FormValidation.Required,
       desc: FormValidation.Required,
       date: FormValidation.Required,
     },
@@ -160,7 +160,9 @@ export default function AddExpense({ data }: { data?: Entry | undefined }) {
           <Form.TagPicker
             id="tags"
             title="Tags"
-            defaultValue={data?.tags || options.tags.filter((tag) => tag.name === "Dating").map((tag) => tag.id)}
+            defaultValue={
+              data ? (data.tags ?? []) : options.tags.filter((tag) => tag.name === "Dating").map((tag) => tag.id)
+            }
             ref={tagsRef}
           >
             {options.tags.map((tag) => (

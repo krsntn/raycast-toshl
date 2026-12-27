@@ -10,7 +10,7 @@ export type Entry = {
   desc: string;
   account?: string;
   category: string;
-  tags: string[];
+  tags?: string[]; // Toshl omits this for entries without tags
   created?: string;
   modified?: string;
   completed?: boolean;

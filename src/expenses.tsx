@@ -96,16 +96,18 @@ export default function Command() {
                                 color={Color.Green}
                               />
                             </List.Item.Detail.Metadata.TagList>
-                            <List.Item.Detail.Metadata.TagList title="Tags">
-                              {item.tags.map((tag) => (
-                                <List.Item.Detail.Metadata.TagList.Item
-                                  key={tag}
-                                  text={tags.find((t) => t.id === tag)?.name || tag}
-                                  color={Color.Red}
-                                  icon={Icon.Tag}
-                                />
-                              ))}
-                            </List.Item.Detail.Metadata.TagList>
+                            {item.tags?.length ? (
+                              <List.Item.Detail.Metadata.TagList title="Tags">
+                                {item.tags.map((tag) => (
+                                  <List.Item.Detail.Metadata.TagList.Item
+                                    key={tag}
+                                    text={tags.find((t) => t.id === tag)?.name || tag}
+                                    color={Color.Red}
+                                    icon={Icon.Tag}
+                                  />
+                                ))}
+                              </List.Item.Detail.Metadata.TagList>
+                            ) : null}
                             <List.Item.Detail.Metadata.Separator />
                             <List.Item.Detail.Metadata.Label title="Description" text={item.desc} />
                           </List.Item.Detail.Metadata>
